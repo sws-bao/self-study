@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>StudyFlow | Góc tự học</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="decor" aria-hidden="true"><div class="jp-decor"><span class="bigsun"></span><span class="kanji">学</span><span class="wave"></span><i style="--d:0s;--l:8%;--t:11s"></i><i style="--d:2s;--l:22%;--t:14s"></i><i style="--d:5s;--l:37%;--t:12s"></i><i style="--d:1s;--l:51%;--t:16s"></i><i style="--d:7s;--l:64%;--t:13s"></i><i style="--d:3s;--l:78%;--t:15s"></i><i style="--d:6s;--l:90%;--t:12s"></i><i style="--d:4s;--l:15%;--t:17s"></i><i style="--d:8s;--l:70%;--t:14s"></i><i style="--d:9s;--l:45%;--t:18s"></i></div><div class="us-decor"><span class="stripes"></span><span class="star s1">★</span><span class="star s2">★</span><span class="star s3">★</span></div><div class="home-decor"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div></div>
+  <div id="app">
+    <!-- Sidebar: PC = đầy đủ, Tablet = thanh icon, Điện thoại = menu trượt -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng">
+      <div class="brand">
+        <span class="brandicon">✦</span>
+        <span class="brandtext">study<span class="accent">flow</span><small>YOUR LEARNING SPACE</small></span>
+        <button class="closeMenu" id="closeMenu" type="button" aria-label="Đóng menu">✕</button>
+      </div>
+      <div class="navtitle">KHÔNG GIAN HỌC TẬP</div>
+      <button class="nav active" data-view="home" type="button" title="Tổng quan"><i>◫</i><span>Tổng quan</span></button>
+      <button class="nav" data-view="lessons" type="button" title="Bài học"><i>▤</i><span>Bài học</span></button>
+      <button class="nav" data-view="vocab" type="button" title="Từ vựng"><i>あ</i><span>Từ vựng</span></button>
+      <button class="nav" data-view="flashcards" type="button" title="Flashcards"><i>▧</i><span>Flashcards</span></button>
+      <button class="nav" data-view="quiz" type="button" title="Luyện tập"><i>✧</i><span>Luyện tập</span></button>
+      <button class="nav" data-view="tracker" type="button" title="Theo dõi"><i>📈</i><span>Theo dõi</span></button>
+      <button class="nav" data-view="guide" type="button" title="Lộ trình"><i>🧭</i><span>Lộ trình</span></button>
+      <button class="nav" data-view="notes" type="button" title="Ghi chú"><i>☷</i><span>Ghi chú</span></button>
+      <div class="navtitle space">KHÓA HỌC CỦA BẠN</div>
+      <div id="courseNav"></div>
+      <div class="sidebarfoot"><span class="avatar">GB</span><span class="foottext">Học mỗi ngày<small>Tiến bộ từng chút một</small></span></div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <main>
+      <header class="top">
+        <button class="menu" id="menuBtn" type="button" aria-label="Mở menu">☰</button>
+        <div class="breadcrumb"><span class="crumbroot">Không gian học tập</span><span class="sep">/</span><b id="crumb">Tổng quan</b></div>
+        <div class="topright"><span class="dot"></span><span class="savetext">Dữ liệu lưu trên thiết bị</span><span class="avatar small">GB</span></div>
+      </header>
+      <div id="content" class="content"></div>
+    </main>
+
+    <!-- Thanh điều hướng dưới cùng cho điện thoại -->
+    <nav class="tabbar" aria-label="Điều hướng nhanh">
+      <button class="tab active" data-view="home" type="button"><i>◫</i><span>Tổng quan</span></button><button class="tab" data-view="lessons" type="button"><i>▤</i><span>Bài học</span></button><button class="tab" data-view="flashcards" type="button"><i>▧</i><span>Thẻ</span></button><button class="tab" data-view="quiz" type="button"><i>✧</i><span>Luyện tập</span></button><button class="tab" data-view="more" type="button"><i>☰</i><span>Thêm</span></button>
+    </nav>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./data/data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
