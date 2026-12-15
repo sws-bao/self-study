@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#1c2240" />
+<meta name="robots" content="noindex,nofollow" />
+<title>StudyFlow · Quản trị</title>
+<link rel="icon" href="./icons/icon-192.png" />
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--line:#e5e8f1;--text:#1c2240;--muted:#6b7290;--pri:#4f6bff;--ok:#16a085;--bad:#e0503f;--warn:#c48a00;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:10;background:#1c2240;color:#fff;padding:calc(12px + var(--sat)) 22px 12px;display:flex;align-items:center;gap:14px}
+header .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:conic-gradient(from 200deg,#4f6bff,#8b6cff,#ff7a6b,#ffc93c,#4f6bff)}
+header h1{font-size:17px;margin:0;flex:1}header h1 small{display:block;font-size:11.5px;font-weight:500;color:#aab3d1}
+header .hbtn{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:12.5px;text-decoration:none}
+header .hbtn:hover{background:rgba(255,255,255,.22)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#aab3d1}.live i{width:7px;height:7px;border-radius:50%;background:#2ee6a6;animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(46,230,166,.6)}100%{box-shadow:0 0 0 8px rgba(46,230,166,0)}}
+main{max-width:1320px;margin:auto;padding:22px 22px calc(30px + var(--sab))}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat small{color:var(--muted);font-size:12px}.stat b{display:block;font-size:26px;margin-top:4px}
+.stat.on b{color:var(--ok)}.stat.ban b{color:var(--bad)}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;width:max-content;max-width:100%;margin-bottom:14px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:9px;font-weight:700;color:var(--muted)}.tabs button.on{background:var(--pri);color:#fff}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar input,.bar select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;min-height:40px}.bar input{flex:1 1 220px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);background:#f8f9fd;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.row{cursor:pointer}tr.row:hover td{background:#f8f9ff}
+.user{display:flex;align-items:center;gap:10px;min-width:0}
+.av{position:relative;width:36px;height:36px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,#8b6cff,#4f6bff);color:#fff;font-weight:800;font-size:12px;overflow:visible}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av .dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:#c4c9d8}.av .dot.on{background:var(--ok)}
+.user b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user small{color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-left:4px;vertical-align:middle}
+.tag.admin{background:#1c2240;color:#fff}.tag.ban{background:#fde4e1;color:var(--bad)}.tag.on{background:#dff6ef;color:var(--ok)}
+.muted{color:var(--muted)}.nowrap{white-space:nowrap}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.ev{flex-shrink:0;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:#eef1ff}
+.ev.open{background:#dff6ef}.ev.lesson{background:#fff4d6}.ev.banned{background:#fde4e1}.ev.password_reset{background:#efe9ff}
+.feed .t{flex:1;min-width:0}.feed .t small{display:block;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+/* drawer */
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(28,34,64,.4);backdrop-filter:blur(3px);display:flex;justify-content:flex-end}
+.drawer{width:min(520px,100%);height:100%;background:#fff;overflow:auto;padding:calc(20px + var(--sat)) 22px calc(24px + var(--sab));animation:in .25s ease}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+.drawer h2{margin:0;font-size:20px}.dhead{display:flex;gap:14px;align-items:center;margin-bottom:16px}.dhead .av{width:58px;height:58px;font-size:18px}
+.close{margin-left:auto;border:0;background:#f2f4fa;border-radius:10px;width:36px;height:36px;font-size:15px;align-self:flex-start}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13px;background:#f8f9fd;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.kv span{color:var(--muted)}
+h3{font-size:14px;margin:18px 0 8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:13px;text-align:left}
+.acts button:hover{border-color:var(--pri)}.acts .danger{color:var(--bad);border-color:#f6c9c3}.acts .danger:hover{background:#fff4f2}
+.mini{width:100%;font-size:12.5px}.mini td,.mini th{padding:7px 8px}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px rgba(28,34,64,.35)}
+.login h2{margin:8px 0 4px}.login p{color:var(--muted);margin:0 0 16px}
+.login input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;font-size:16px}
+.login button{width:100%;border:0;border-radius:12px;padding:12px;background:var(--pri);color:#fff;font-weight:800}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);background:#1c2240;color:#fff;padding:11px 16px;border-radius:12px;z-index:50;font-weight:600}
+.panel{overflow-x:auto}
+.hide-md{}
+/* ===== Tablet (721–1100px) ===== */
+@media(max-width:1100px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  main{padding:18px 18px calc(24px + var(--sab))}
+  .c-open,.c-created{display:none}
+  td,th{padding:9px 10px}
+  .drawer{width:min(560px,100%)}
+}
+/* ===== Điện thoại (≤720px) ===== */
+@media(max-width:720px){
+  header{padding:calc(10px + var(--sat)) 12px 10px;gap:6px}
+  header h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  header h1 small,.live{display:none!important}
+  header .hbtn{white-space:nowrap;padding:7px 9px}
+  header .t-long{display:none}
+  main{padding:12px 12px calc(20px + var(--sab))}
+  .stats{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+  .stat{padding:9px 10px;border-radius:12px}.stat small{font-size:10.5px;line-height:1.25;display:block;min-height:26px}.stat b{font-size:20px;margin-top:2px}
+  .tabs{width:100%}.tabs button{flex:1;padding:8px 6px}
+  .bar{flex-wrap:nowrap;gap:8px}.bar input{flex:1 1 auto;min-width:0}.bar select{flex:0 0 108px}
+  .panel{overflow:visible;background:none;border:0}
+  thead{display:none}table,tbody{display:block;width:100%}
+  tr.row{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+  tr.row td{display:block;border:0;padding:0;font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+  tr.row td:first-child{grid-column:1 / -1;margin-bottom:6px}
+  td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.3px}
+  .c-open,.c-created{display:block!important}
+  .feed li{padding:10px 12px}
+  .kv{grid-template-columns:1fr;gap:2px 0}.kv span{margin-top:6px}
+  .acts{grid-template-columns:1fr 1fr}.acts button{font-size:12.5px;padding:9px}
+  .drawer{padding:calc(16px + var(--sat)) 14px calc(20px + var(--sab))}
+}
+@media(max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}.acts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🛡</span>
+  <h1>StudyFlow · Quản trị<small id="who">Đang kết nối…</small></h1>
+  <span class="live" id="live" hidden><i></i><span>Tự cập nhật 30s</span></span>
+  <button class="hbtn hidden" id="refresh" type="button" title="Tải lại">↻</button>
+  <a class="hbtn" href="./" title="Về app">←<span class="t-long"> Về app</span></a>
+  <button class="hbtn hidden" id="logout" type="button" title="Đăng xuất">⎋<span class="t-long"> Đăng xuất</span></button>
+</header>
+
+<section class="login hidden" id="loginBox">
+  <span class="logo" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:conic-gradient(from 200deg,#4f6bff,#8b6cff,#ff7a6b,#ffc93c,#4f6bff)">🛡</span>
+  <h2>Đăng nhập quản trị</h2><p>Chỉ tài khoản có quyền admin mới xem được trang này.</p>
+  <form id="loginForm"><input id="u" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="none" /><input id="p" type="password" placeholder="Mật khẩu" autocomplete="current-password" /><button>Đăng nhập</button></form>
+  <div class="msg" id="loginMsg"></div>
+</section>
+
+<main class="hidden" id="dash">
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><button type="button" class="on" data-tab="users">👥 Người dùng</button><button type="button" data-tab="feed">🕘 Hoạt động</button></div>
+  <section id="tabUsers">
+    <div class="bar"><input id="q" placeholder="Tìm người dùng, thiết bị…" />
+      <select id="f"><option value="all">Tất cả</option><option value="online">Đang online</option><option value="today">Hoạt động hôm nay</option><option value="inactive">Không hoạt động ≥ 7 ngày</option><option value="banned">Đang bị khóa</option><option value="admin">Admin</option></select></div>
+    <div class="panel"><table><thead><tr><th>Người dùng</th><th>Trạng thái</th><th>Thiết bị</th><th>Đang xem</th><th>Bài xong</th><th class="c-open">Lượt mở</th><th class="c-created">Ngày tạo</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section id="tabFeed" class="hidden"><div class="panel"><ul class="feed" id="feed"></ul></div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(function () {
+  const CFG = Object.assign({ USERNAME_DOMAIN: 'studyflow.app' }, window.STUDYFLOW_CONFIG || {});
+  const URL_ = String(CFG.SUPABASE_URL || '').trim().replace(/\/(rest|auth)\/v1\/?.*$/i, '').replace(/\/+$/, '');
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const initials = n => { const w = String(n || '?').trim().split(/\s+/); return ((w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)) || '?').toUpperCase() };
+  const fmt = d => d ? new Date(d).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+  function ago(d) {
+    if (!d) return 'Chưa từng'; const s = (Date.now() - new Date(d)) / 1000;
+    if (s < 60) return 'vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước'; if (s < 86400) return Math.floor(s / 3600) + ' giờ trước';
+    if (s < 86400 * 30) return Math.floor(s / 86400) + ' ngày trước'; return fmt(d);
+  }
+  const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2500) };
+  const EV = { open: ['🚪', 'Mở ứng dụng'], lesson: ['📖', 'Mở bài học'], login: ['🔑', 'Đăng nhập'], banned: ['⛔', 'Bị khóa'], unbanned: ['✅', 'Được mở khóa'], password_reset: ['🔐', 'Đặt lại mật khẩu'] };
+  const banned = u => u.banned_until && new Date(u.banned_until) > new Date();
+  const name = u => u.display_name || u.username;
+  const avatar = (u, dot = true) => `<span class="av">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="">` : esc(initials(name(u)))}${dot ? `<i class="dot ${u.online ? 'on' : ''}"></i>` : ''}</span>`;
+
+  if (!URL_ || !CFG.SUPABASE_KEY || !window.supabase) { $('#who').textContent = 'Chưa cấu hình Supabase (config.js)'; return }
+  const sb = window.supabase.createClient(URL_, CFG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  let USERS = [], me = null, timer = null;
+
+  async function call(fn, args) { const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data }
+  async function start() {
+    const { data } = await sb.auth.getSession();
+    if (!data.session) return showLogin();
+    me = data.session.user;
+    let ok = false; try { ok = await call('is_admin') } catch (e) { return showLogin('Máy chủ chưa cài chức năng quản trị – hãy chạy admin.sql. (' + e.message + ')') }
+    if (!ok) { await sb.auth.signOut(); return showLogin('Tài khoản này không có quyền admin.') }
+    $('#loginBox').classList.add('hidden'); $('#dash').classList.remove('hidden');
+    ['#logout', '#refresh'].forEach(s => $(s).classList.remove('hidden')); $('#live').hidden = false;
+    $('#who').textContent = 'Đăng nhập: @' + (me.user_metadata?.username || me.email.split('@')[0]);
+    await load(); clearInterval(timer); timer = setInterval(() => document.visibilityState === 'visible' && load(true), 30000);
+  }
+  function showLogin(msg) {
+    $('#dash').classList.add('hidden'); $('#loginBox').classList.remove('hidden'); $('#who').textContent = 'Chưa đăng nhập';
+    ['#logout', '#refresh'].forEach(s => $(s).classList.add('hidden')); $('#live').hidden = true; $('#loginMsg').textContent = msg || '';
+  }
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('#loginMsg').textContent = 'Đang đăng nhập…';
+    const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
+    const { error } = await sb.auth.signInWithPassword({ email: `${u}@${CFG.USERNAME_DOMAIN}`, password: p });
+    if (error) return $('#loginMsg').textContent = /invalid login/i.test(error.message) ? 'Sai tên đăng nhập hoặc mật khẩu.' : error.message;
+    start();
+  });
+  $('#logout').onclick = async () => { await sb.auth.signOut(); location.reload() };
+  $('#refresh').onclick = () => load();
+
+  async function load(silent) {
+    try {
+      const [s, users, feed] = await Promise.all([call('admin_stats'), call('admin_list_users'), call('admin_activity', { p_limit: 150 })]);
+      USERS = users || [];
+      $('#stats').innerHTML = [['Tổng người dùng', s.users], ['Đang online', s.online, 'on'], ['Hoạt động hôm nay', s.today], ['Hoạt động 7 ngày', s.week], ['Đăng ký mới 7 ngày', s.new_week], ['Đang bị khóa', s.banned, 'ban']]
+        .map(([t, v, c]) => `<div class="stat ${c || ''}"><small>${t}</small><b>${v ?? 0}</b></div>`).join('');
+      renderUsers(); renderFeed(feed || []);
+    } catch (e) { if (!silent) toast('Lỗi tải dữ liệu: ' + e.message) }
+  }
+  function renderUsers() {
+    const q = $('#q').value.trim().toLowerCase(), f = $('#f').value, today = new Date(); today.setHours(0, 0, 0, 0);
+    const list = USERS.filter(u => (!q || [u.username, u.display_name, u.device].join(' ').toLowerCase().includes(q)) &&
+      (f === 'all' || (f === 'online' && u.online) || (f === 'today' && u.last_seen && new Date(u.last_seen) >= today) ||
+       (f === 'inactive' && (!u.last_seen || Date.now() - new Date(u.last_seen) > 7 * 864e5)) || (f === 'banned' && banned(u)) || (f === 'admin' && u.admin)));
+    $('#rows').innerHTML = list.map(u => `<tr class="row" data-id="${u.id}">
+      <td><div class="user">${avatar(u)}<div style="min-width:0"><b>${esc(name(u))}${u.admin ? '<span class="tag admin">ADMIN</span>' : ''}${banned(u) ? '<span class="tag ban">KHÓA</span>' : ''}</b><small>@${esc(u.username)}</small></div></div></td>
+      <td data-l="Trạng thái" class="nowrap">${u.online ? '<span class="tag on" style="margin:0">● Online</span>' : `<span class="muted">${ago(u.last_seen || u.last_sign_in_at)}</span>`}</td>
+      <td data-l="Thiết bị">${esc(u.device || '—')}</td>
+      <td data-l="Đang xem">${esc([u.cur_course, u.cur_view].filter(Boolean).join(' · ') || '—')}</td>
+      <td data-l="Bài xong">${u.lessons_done}</td><td data-l="Lượt mở" class="c-open">${u.sessions}</td>
+      <td data-l="Ngày tạo" class="c-created nowrap muted">${fmt(u.created_at)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Không có người dùng phù hợp.</td></tr>';
+  }
+  function renderFeed(feed) {
+    $('#feed').innerHTML = feed.map(a => { const [ic, lb] = EV[a.event] || ['•', a.event];
+      return `<li><span class="ev ${esc(a.event)}">${ic}</span><div class="t"><b>${esc(a.display_name || a.username)}</b> <span class="muted">@${esc(a.username)}</span> — ${lb}${a.detail ? ': ' + esc(a.detail) : ''}<small>${ago(a.created_at)} · ${fmt(a.created_at)}${a.device ? ' · ' + esc(a.device) : ''}</small></div></li>` }).join('')
+      || '<li class="empty">Chưa có hoạt động nào.</li>';
+  }
+  $('#q').addEventListener('input', renderUsers); $('#f').addEventListener('change', renderUsers);
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+    $('#tabUsers').classList.toggle('hidden', b.dataset.tab !== 'users'); $('#tabFeed').classList.toggle('hidden', b.dataset.tab !== 'feed');
+  });
+  $('#rows').addEventListener('click', e => { const tr = e.target.closest('tr.row'); if (tr) openUser(tr.dataset.id) });
+
+  async function openUser(id) {
+    const u = USERS.find(x => x.id === id); if (!u) return;
+    document.querySelector('.overlay')?.remove();
+    const o = document.createElement('div'); o.className = 'overlay';
+    o.innerHTML = `<aside class="drawer" role="dialog" aria-modal="true">
+      <div class="dhead">${avatar(u)}<div><h2>${esc(name(u))}</h2><span class="muted">@${esc(u.username)}</span> ${u.admin ? '<span class="tag admin">ADMIN</span>' : ''}${banned(u) ? '<span class="tag ban">KHÓA</span>' : ''}</div><button class="close" type="button" aria-label="Đóng">✕</button></div>
+      <div class="kv"><span>Trạng thái</span><b>${u.online ? '● Đang online' : 'Hoạt động ' + ago(u.last_seen)}</b>
+        <span>Thiết bị gần nhất</span><div>${esc(u.device || '—')}</div><span>Đang xem</span><div>${esc([u.cur_course, u.cur_view].filter(Boolean).join(' · ') || '—')}</div>
+        <span>Đăng nhập gần nhất</span><div>${fmt(u.last_sign_in_at)}</div><span>Ngày tạo</span><div>${fmt(u.created_at)}</div>
+        <span>Lượt mở app</span><div>${u.sessions}</div><span>Bài đã hoàn thành</span><div>${u.lessons_done}</div>
+        ${banned(u) ? `<span>Khóa đến</span><div style="color:var(--bad)">${fmt(u.banned_until)}</div>` : ''}</div>
+      <h3>Thao tác</h3><div class="acts">
+        ${banned(u) ? '<button type="button" data-a="unban">✅ Mở khóa</button>' : '<button type="button" data-a="ban24">⛔ Khóa 24 giờ</button><button type="button" data-a="ban168">⛔ Khóa 7 ngày</button><button type="button" class="danger" data-a="banforever">⛔ Khóa vĩnh viễn</button>'}
+        <button type="button" data-a="pw">🔐 Đặt lại mật khẩu</button>
+        <button type="button" data-a="admin">${u.admin ? '🛡 Gỡ quyền admin' : '🛡 Cấp quyền admin'}</button>
+        <button type="button" class="danger" data-a="del">🗑 Xóa tài khoản</button></div>
+      <h3>Dữ liệu học trên máy chủ</h3><div id="dData" class="muted">Đang tải…</div>
+      <h3>Hoạt động gần đây</h3><ul class="feed" id="dLog"><li class="muted">Đang tải…</li></ul></aside>`;
+    document.body.appendChild(o);
+    o.addEventListener('click', e => { if (e.target === o || e.target.closest('.close')) o.remove() });
+    o.querySelector('.acts').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(u, a, o) });
+    try {
+      const d = await call('admin_user_detail', { p_uid: id });
+      const LBL = { done: 'Bài đã hoàn thành', in: 'Câu trả lời bài tập', learned: 'Từ đã thuộc', lnotes: 'Ghi chú theo bài', notes: 'Ghi chú chung', rows: 'Bảng theo dõi', qhist: 'Lịch sử trắc nghiệm', days: 'Ngày đã học' };
+      o.querySelector('#dData').innerHTML = d.data.length ? `<table class="mini"><thead><tr><th>Mục</th><th>Khóa</th><th>Số lượng</th><th>Cập nhật</th></tr></thead><tbody>${d.data.map(x => {
+        const [, kind, c] = x.key.split(':'); return `<tr><td>${esc(LBL[kind] || kind)}</td><td>${esc(c === 'all' ? '—' : c)}</td><td>${x.done ?? x.count ?? (x.size + ' ký tự')}</td><td class="nowrap">${ago(x.updated_at)}</td></tr>` }).join('')}</tbody></table>` : 'Chưa có dữ liệu.';
+      o.querySelector('#dLog').innerHTML = d.log.map(a => { const [ic, lb] = EV[a.event] || ['•', a.event]; return `<li><span class="ev ${esc(a.event)}">${ic}</span><div class="t">${lb}${a.detail ? ': ' + esc(a.detail) : ''}<small>${fmt(a.created_at)}${a.device ? ' · ' + esc(a.device) : ''}</small></div></li>` }).join('') || '<li class="empty">Chưa có hoạt động.</li>';
+    } catch (e) { o.querySelector('#dData').textContent = 'Lỗi: ' + e.message }
+  }
+  async function act(u, a, o) {
+    const who = '@' + u.username;
+    try {
+      if (a.startsWith('ban')) {
+        const h = a === 'ban24' ? 24 : a === 'ban168' ? 168 : 876000;
+        if (!confirm(`Khóa ${who} ${h === 876000 ? 'vĩnh viễn' : h === 24 ? '24 giờ' : '7 ngày'}? Người này sẽ bị đăng xuất khỏi mọi thiết bị.`)) return;
+        await call('admin_set_ban', { p_uid: u.id, p_hours: h }); toast('Đã khóa ' + who);
+      } else if (a === 'unban') { await call('admin_set_ban', { p_uid: u.id, p_hours: 0 }); toast('Đã mở khóa ' + who) }
+      else if (a === 'pw') {
+        const p = prompt(`Mật khẩu mới cho ${who} (tối thiểu 6 ký tự):`); if (p == null) return;
+        if (p.length < 6) return alert('Mật khẩu tối thiểu 6 ký tự.');
+        await call('admin_reset_password', { p_uid: u.id, p_password: p }); toast('Đã đặt lại mật khẩu – hãy gửi mật khẩu mới cho ' + who);
+      } else if (a === 'admin') {
+        if (!confirm(u.admin ? `Gỡ quyền admin của ${who}?` : `Cấp quyền admin cho ${who}? Người này sẽ xem và quản lý được mọi tài khoản.`)) return;
+        await call('admin_set_admin', { p_uid: u.id, p_on: !u.admin }); toast('Đã cập nhật quyền');
+      } else if (a === 'del') {
+        if (prompt(`XÓA VĨNH VIỄN ${who} và toàn bộ dữ liệu học?\nGõ chính xác tên đăng nhập "${u.username}" để xác nhận:`) !== u.username) return;
+        await call('admin_delete_user', { p_uid: u.id }); toast('Đã xóa ' + who); o.remove(); return load();
+      }
+      o.remove(); await load(true); openUser(u.id);
+    } catch (e) { alert('Lỗi: ' + e.message) }
+  }
+  start();
+})();
+</script>
+<script src="./pull-refresh.js"></script>
+</body>
+</html>

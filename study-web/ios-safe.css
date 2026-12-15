@@ -1,0 +1,68 @@
+/* =========================================================================
+   StudyFlow – sửa vùng an toàn iPhone (tai thỏ, Dynamic Island, thanh Home)
+   Nạp SAU style.css. Không cần sửa style.css.
+   ========================================================================= */
+:root{
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  /* Thanh tab: 52px nội dung + khoảng cho thanh Home (gọn hơn: bớt 12px của vùng 34px) */
+  --tabbar: 52px;
+  --tab-pad: max(calc(var(--sab) - 12px), 6px);
+  --safe-b: var(--tab-pad);
+  --head-h: 58px;
+}
+html{background:var(--bg,#f6f7fb)}
+
+/* ---------- Sidebar (PC/tablet + menu trượt) ---------- */
+.sidebar{padding-top:calc(29px + var(--sat));padding-left:calc(17px + var(--sal))}
+
+/* ---------- Tablet / iPad ngang ---------- */
+@media (max-width:1024px){
+  .top{padding-left:calc(var(--pad,30px) + var(--sal));padding-right:calc(var(--pad,30px) + var(--sar))}
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width:640px){
+  /* Header: đẩy xuống dưới tai thỏ / Dynamic Island, nền phủ cả vùng trạng thái */
+  .top{
+    height:calc(var(--head-h) + var(--sat))!important;
+    padding:var(--sat) calc(14px + var(--sar)) 0 calc(14px + var(--sal))!important;
+    background:rgba(255,255,255,.88);
+  }
+  body[data-theme=jp] .top{background:rgba(251,247,240,.9)}
+  body[data-theme=us] .top{background:rgba(245,248,255,.9)}
+
+  /* Menu trượt */
+  .sidebar{padding:calc(16px + var(--sat)) 14px calc(16px + var(--sab)) calc(14px + var(--sal))!important}
+
+  /* Nội dung: chừa đúng chiều cao thanh tab mới */
+  .content{padding:18px calc(16px + var(--sar)) calc(var(--tabbar) + var(--tab-pad) + 20px) calc(16px + var(--sal))!important}
+
+  /* Thanh tab dưới: thấp hơn, icon nằm sát trên thanh Home */
+  .tabbar{
+    height:calc(var(--tabbar) + var(--tab-pad))!important;
+    padding:0 var(--sar) var(--tab-pad) var(--sal)!important;
+    align-items:stretch;
+  }
+  .tab{gap:2px!important;font-size:10px!important;padding-top:4px}
+  .tab i{font-size:18px!important}
+
+  /* Các phần dính (sticky) phải tính thêm chiều cao header mới */
+  .lessonhead .toolbar{top:calc(var(--head-h) + var(--sat))!important}
+  .cardnav{bottom:calc(var(--tabbar) + var(--tab-pad) + 10px)!important}
+
+  /* Thông báo nổi / thanh cài app / âm thanh: nằm ngay trên thanh tab */
+  .toast,.sp-note,.pwa-bar{bottom:calc(var(--tabbar) + var(--tab-pad) + 12px)!important}
+  .sf-banner{top:calc(10px + var(--sat))!important}
+
+  /* Popup (đăng nhập, hồ sơ, cắt ảnh…) không bị che */
+  .sf-modal{padding:calc(12px + var(--sat)) calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal))!important}
+}
+
+/* ---------- Điện thoại xoay ngang: tai thỏ nằm bên trái/phải ---------- */
+@media (max-height:500px) and (orientation:landscape){
+  .top{padding-left:calc(14px + var(--sal))!important;padding-right:calc(14px + var(--sar))!important}
+  .content{padding-left:calc(16px + var(--sal))!important;padding-right:calc(16px + var(--sar))!important}
+}
